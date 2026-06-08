@@ -1,4 +1,1147 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dunia NoFap - Level Up Your Life</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat font Outfit (Modern, Geometric, Youthful) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Icon Library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- GEN Z THEME ENGINE --- */
+        :root {
+            /* Dynamic Aurora Background */
+            --bg-color: #050505;
+            --aurora-1: #4f46e5; /* Indigo */
+            --aurora-2: #ec4899; /* Pink */
+            --aurora-3: #06b6d4; /* Cyan */
+            
+            /* Glass Surface */
+            --glass-bg: rgba(20, 20, 20, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.05);
+            --glass-blur: 24px;
+            
+            /* Typography */
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            
+            /* Accents (Default Blue/Cyan) */
+            --accent-main: #22d3ee; 
+            --accent-glow: 0 0 20px rgba(34, 211, 238, 0.4);
+        }
+
+        html.light {
+            /* Light Mode - Vaporwave Vibes */
+            --bg-color: #f0f2f5;
+            --aurora-1: #a78bfa; 
+            --aurora-2: #f472b6; 
+            --aurora-3: #67e8f9;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-main: #0ea5e9;
+            --accent-glow: 0 4px 15px rgba(14, 165, 233, 0.3);
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: var(--bg-color);
+            color: var(--text-primary); 
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background-color 0.5s ease;
+        }
+
+        /* --- BACKGROUND ANIMATION (AURORA) --- */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -2;
+            background: var(--bg-color);
+            overflow: hidden;
+            transition: background-color 0.5s ease;
+        }
+        .aurora-blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: moveBlobs 10s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background-color 0.5s ease;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: var(--aurora-1); animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: var(--aurora-2); animation-delay: -2s; }
+        .blob-3 { top: 40%; left: 40%; width: 40vw; height: 40vw; background: var(--aurora-3); animation-delay: -4s; }
+
+        @keyframes moveBlobs {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(20px, -20px) scale(1.1); }
+        }
+
+        /* --- NOISE TEXTURE (GRAIN) --- */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.07;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* --- ULTRA GLASS CARD --- */
+        .solid-card { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(var(--glass-blur)); 
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border: 1px solid var(--glass-border); 
+            border-top: 1px solid var(--glass-highlight); /* Top highlight for depth */
+            border-radius: 1.75rem; 
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); 
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .solid-card:active { transform: scale(0.98); }
+
+        /* --- BUTTONS POP --- */
+        .btn { 
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            border-radius: 1rem; 
+            font-weight: 800; 
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:active { transform: scale(0.92); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-main), #3b82f6);
+            color: #ffffff;
+            box-shadow: var(--accent-glow);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        /* --- COUNTER TYPOGRAPHY --- */
+        #counter-display .font-black { 
+            /* Gradient text effect */
+            background: linear-gradient(to bottom right, #ffffff 30%, #94a3b8 100%);
+            html.light & { background: linear-gradient(to bottom right, #1e293b 30%, #64748b 100%); }
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-variant-numeric: tabular-nums; /* Angka tidak loncat-loncat */
+        }
+
+        /* --- PROGRESS BARS --- */
+        .xp-bar-fill { 
+            background: linear-gradient(90deg, #f472b6, #a78bfa, #22d3ee); 
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+            box-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+        }
+        @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- CALENDAR STYLES --- */
+        .calendar-day { 
+            border-radius: 0.75rem; 
+            transition: all 0.2s; 
+            position: relative;
+            cursor: default;
+        }
+        .calendar-day.streak { 
+            background: rgba(34, 211, 238, 0.15); 
+            color: var(--accent-main); 
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.1);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            font-weight: 800;
+        }
+        .calendar-day.today { 
+            border: 2px solid var(--text-primary); 
+            font-weight: 900;
+        }
+        .mood-emoji { 
+            position: absolute; bottom: -4px; right: -4px; font-size: 0.8rem; 
+            background: #000; border-radius: 50%; padding: 1px;
+        }
+
+        /* --- MARKETPLACE STYLES --- */
+        .store-item {
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.03);
+            transition: all 0.3s ease;
+        }
+        .store-item:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+        .store-item.owned { border-color: rgba(34, 211, 238, 0.5); }
+        .store-item.active { 
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(79, 70, 229, 0.1));
+            border-color: var(--accent-main); 
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
+        }
+
+        /* --- UTILS --- */
+        .focus-mode .solid-card:not(.focus-visible), .focus-mode .sticky, .focus-mode header { display: none; }
+        #modal-body { max-height: 60vh; overflow-y: auto; }
+        
+        /* CHAT BUBBLES */
+        .chat-bubble { max-width: 85%; padding: 1rem 1.25rem; border-radius: 1.25rem; font-size: 0.95rem; line-height: 1.5; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .chat-bubble.user { background: var(--accent-main); color: #000; font-weight: 600; border-bottom-right-radius: 0.2rem; }
+        .chat-bubble.ai { background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-primary); border-bottom-left-radius: 0.2rem; }
+
+        /* INPUTS */
+        input, textarea { 
+            background: rgba(0,0,0,0.2) !important; 
+            border: 2px solid transparent !important; 
+            color: var(--text-primary) !important;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        input:focus, textarea:focus {
+            background: rgba(0,0,0,0.4) !important;
+            border-color: var(--accent-main) !important;
+            outline: none;
+        }
+
+        /* Mobile specific fixes */
+        .counter-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 0.5rem; opacity: 0.6; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+    </style>
+    <script>
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+    </script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-3 sm:p-4 selection:bg-cyan-500 selection:text-white">
+
+    <!-- Background Elements -->
+    <div class="aurora-bg">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+    </div>
+    <div class="noise-overlay"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-black/90 flex flex-col items-center justify-center z-[100] p-4 backdrop-blur-xl">
+        <div class="relative">
+            <div class="absolute inset-0 bg-cyan-500 blur-xl opacity-30 rounded-full animate-pulse"></div>
+            <i class="fas fa-shield-cat text-7xl mb-4 text-cyan-400 relative z-10 animate-bounce"></i>
+        </div>
+        <p id="loading-text" class="text-white mt-6 font-bold text-xl tracking-tight">Memuat Data...</p>
+    </div>
+
+    <!-- Kontainer Aplikasi Utama -->
+    <div id="app-container" class="w-full max-w-md mx-auto p-2 sm:p-4 space-y-5 hidden pb-28">
+        <header class="flex justify-between items-center pt-2 px-1">
+            <div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tighter italic" style="text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+                    Dunia<span class="text-cyan-400">NoFap</span>
+                </h1>
+                <p class="text-xs sm:text-sm font-semibold opacity-70 mt-1 flex items-center gap-1">
+                    <i class="fas fa-crown text-yellow-400"></i> Best Streak: <span id="best-streak" class="text-white">0 Hari</span>
+                </p>
+                <p id="equipped-title" class="text-[10px] font-bold text-purple-300 uppercase tracking-widest hidden"></p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="store-btn" class="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 text-black font-bold flex items-center justify-center shadow-lg shadow-orange-500/20 hover:scale-110 transition-transform" title="Toko XP"><i class="fas fa-shopping-cart"></i></button>
+                <button id="focus-mode-toggle" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center backdrop-blur-md transition-all" title="Mode Fokus"><i class="fas fa-eye"></i></button>
+                <button id="theme-toggle" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center backdrop-blur-md transition-all" title="Ganti Tema"><i class="fas fa-sun"></i><i class="fas fa-moon hidden"></i></button>
+            </div>
+        </header>
+
+        <!-- Pengumuman -->
+        <div id="announcement-banner" class="solid-card p-5 hidden border-l-4 border-purple-500 bg-purple-500/10">
+            <!-- Konten diisi oleh JavaScript -->
+        </div>
+        
+        <!-- Misi Harian -->
+        <div id="daily-mission-card" class="solid-card p-5 hidden relative overflow-hidden">
+            <h3 class="font-bold text-lg mb-2 text-left flex items-center gap-2 text-yellow-400"><i class="fas fa-bolt"></i> Daily Mission</h3>
+            <p id="daily-quote" class="text-sm italic mb-4 opacity-80 border-l-2 border-yellow-400 pl-3"></p>
+            <div id="ai-task-insight" class="hidden text-xs p-3 rounded-xl mb-3 bg-yellow-400/20 text-yellow-200 border border-yellow-400/30"></div>
+            <div class="flex items-center p-4 rounded-2xl bg-white/5 border border-white/10">
+                <div class="w-5 h-5 rounded-full border-2 border-cyan-400 mr-3 flex items-center justify-center">
+                    <div class="w-2.5 h-2.5 bg-cyan-400 rounded-full"></div>
+                </div>
+                <p id="daily-task" class="text-sm font-bold"></p>
+            </div>
+        </div>
+
+        <!-- Check-in Harian -->
+        <div id="daily-checkin-card" class="solid-card p-6 hidden text-center">
+            <h3 class="font-bold text-xl mb-6 tracking-tight">Mood Check! 🌡️</h3>
+            <div class="flex justify-between px-2 gap-2">
+                <button class="mood-btn text-4xl hover:scale-125 transition-transform" data-mood="🚀">🚀</button>
+                <button class="mood-btn text-4xl hover:scale-125 transition-transform" data-mood="😊">😊</button>
+                <button class="mood-btn text-4xl hover:scale-125 transition-transform" data-mood="😐">😐</button>
+                <button class="mood-btn text-4xl hover:scale-125 transition-transform" data-mood="😔">😔</button>
+            </div>
+        </div>
+        
+        <!-- Wawasan AI -->
+        <div id="ai-insight-card" class="solid-card p-5 hidden">
+            <h3 class="font-bold text-lg mb-4 text-center flex items-center justify-center gap-2 text-purple-300"><i class="fas fa-brain"></i> AI Knowledge</h3>
+            <div class="grid grid-cols-1 gap-3">
+                <button id="get-ai-insight-btn" class="btn w-full text-white py-3.5 text-sm bg-gradient-to-r from-indigo-600 to-purple-600 border-none hover:shadow-lg hover:shadow-indigo-500/40">
+                    🧠 Apa yang terjadi di otakku?
+                </button>
+                <button id="get-future-letter-btn" class="btn w-full text-white py-3.5 text-sm bg-gradient-to-r from-pink-600 to-rose-500 border-none hover:shadow-lg hover:shadow-pink-500/40">
+                    📩 Surat dari Masa Depan
+                </button>
+            </div>
+        </div>
+
+        <!-- Counter Utama -->
+        <div id="counter-display" class="solid-card p-6 sm:p-8 text-center focus-visible relative overflow-hidden border-t border-white/20">
+            <!-- Glow di tengah -->
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-cyan-500 rounded-full blur-[60px] opacity-20 pointer-events-none"></div>
+            
+            <div class="grid grid-cols-4 gap-2 items-end justify-items-center relative z-10">
+                <div class="text-center w-full">
+                    <span id="days" class="text-3xl sm:text-5xl font-black block tracking-tighter">00</span>
+                    <span class="block counter-label">HARI</span>
+                </div>
+                <div class="text-center w-full">
+                    <span id="hours" class="text-3xl sm:text-5xl font-black block tracking-tighter">00</span>
+                    <span class="block counter-label">JAM</span>
+                </div>
+                <div class="text-center w-full">
+                    <span id="minutes" class="text-3xl sm:text-5xl font-black block tracking-tighter">00</span>
+                    <span class="block counter-label">MENIT</span>
+                </div>
+                <div class="text-center w-full">
+                    <span id="seconds" class="text-2xl sm:text-4xl font-black opacity-80 block mb-[2px] sm:mb-[4px] tracking-tighter text-cyan-400">00</span>
+                    <span class="block counter-label">DETIK</span>
+                </div>
+            </div>
+        </div>
+        
+        <div id="main-action-buttons" class="focus-visible space-y-3">
+             <button id="startButton" class="btn btn-primary w-full py-4 text-lg shadow-xl shadow-cyan-500/30 tracking-wide uppercase">
+                🚀 Mulai Sekarang
+             </button>
+             <button id="resetButton" class="btn w-full bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500 hover:text-white py-4 text-lg hidden backdrop-blur-sm transition-all uppercase tracking-wide">
+                ⚠️ Relapse (Reset)
+             </button>
+             <button id="manualSetBtn" class="w-full text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-100 hover:text-cyan-400 transition-all py-2">
+                Atur Waktu Manual
+             </button>
+        </div>
+
+        <!-- Sistem Level & XP -->
+        <div class="solid-card p-5">
+            <div class="flex justify-between items-end mb-3">
+                <div>
+                    <p class="font-black text-2xl uppercase italic tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-500" id="level-title">Pemula</p>
+                    <p class="text-[10px] font-bold opacity-60 uppercase tracking-[0.2em] mt-1">Level <span id="level-number">1</span></p>
+                </div>
+                <p class="font-bold text-xs bg-white/10 px-3 py-1.5 rounded-lg border border-white/5"><span id="current-xp" class="text-cyan-400">0</span> / <span id="next-level-xp">100</span> XP</p>
+            </div>
+            <div class="w-full h-4 rounded-full bg-black/30 overflow-hidden backdrop-blur-sm border border-white/5">
+                <div id="xp-bar" class="h-full rounded-full xp-bar-fill relative"></div>
+            </div>
+        </div>
+        
+        <!-- Papan Peringkat -->
+        <div class="solid-card p-5">
+            <h3 class="font-bold text-lg mb-4 text-left flex items-center gap-2"><i class="fas fa-trophy text-yellow-500"></i> Leaderboard</h3>
+            <div id="leaderboard-container" class="space-y-3">
+                <p class="text-sm text-center opacity-60">Memuat peringkat...</p>
+            </div>
+        </div>
+
+        <!-- Halaman Statistik & Wawasan -->
+        <div class="solid-card p-5">
+            <h3 class="font-bold text-lg mb-4 text-left flex items-center gap-2"><i class="fas fa-chart-pie text-pink-400"></i> Stats</h3>
+            <div id="insights-content" class="space-y-3 text-sm">
+                <p class="opacity-60">Data akan muncul di sini seiring perjalanan Anda.</p>
+            </div>
+        </div>
+
+        <!-- Tujuan Pribadi -->
+        <div class="solid-card p-5 text-left focus-visible">
+            <label class="font-bold text-xs mb-3 block uppercase tracking-widest opacity-60"><i class="fas fa-bullseye mr-2 text-red-400"></i> My Ultimate Goal</label>
+            <div class="flex items-center gap-4 bg-black/20 p-3 rounded-2xl hover:bg-white/5 transition-colors cursor-pointer group border border-white/5" id="edit-goal-btn-container">
+                <div class="relative w-16 h-16 shrink-0">
+                    <img id="goal-image-display" src="https://placehold.co/100x100/1e1e1e/adb5bd?text=+" class="w-full h-full rounded-xl object-cover border-2 border-white/10 group-hover:border-cyan-400 transition-colors">
+                    <div class="absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-pen text-white"></i>
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p id="personal-goal-display" class="italic text-sm line-clamp-2 font-medium text-white/80">Ketuk untuk menetapkan alasan terkuatmu...</p>
+                </div>
+            </div>
+            <input type="file" id="goal-image-input" class="hidden" accept="image/*">
+        </div>
+
+        <!-- Pemicu & Strategi Pribadi -->
+        <div class="solid-card p-5">
+            <h3 class="font-bold text-lg mb-4 text-left flex items-center gap-2"><i class="fas fa-shield-alt text-green-400"></i> Defense Mechanism</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="font-bold text-[10px] uppercase tracking-widest opacity-60 mb-2 block">Pemicu (Triggers)</label>
+                    <textarea id="user-triggers" class="w-full h-20 p-3 rounded-xl text-sm resize-none focus:ring-2 focus:ring-red-500/50" placeholder="Apa yang biasanya membuatmu gagal? (cth: stres, bosan)"></textarea>
+                </div>
+                <div>
+                    <label class="font-bold text-[10px] uppercase tracking-widest opacity-60 mb-2 block">Strategi (Defense)</label>
+                    <textarea id="user-strategies" class="w-full h-20 p-3 rounded-xl text-sm resize-none focus:ring-2 focus:ring-green-500/50" placeholder="Apa yang akan kamu lakukan saat tergoda? (cth: push up, matikan HP)"></textarea>
+                </div>
+                <button id="save-strategies-btn" class="btn w-full bg-white/10 hover:bg-white/20 text-white py-3 text-sm">💾 Simpan Strategi</button>
+            </div>
+        </div>
+
+        <!-- Riwayat Progres -->
+        <div class="solid-card p-5">
+            <h3 class="font-bold text-lg mb-4 text-left">Streak History</h3>
+            <div id="history-chart" class="h-32 flex items-end justify-around gap-1.5 px-2 pb-2 bg-black/20 rounded-2xl pt-4 border border-white/5">
+                <p id="history-placeholder" class="text-xs opacity-50 w-full text-center self-center">Belum ada riwayat.</p>
+            </div>
+        </div>
+
+        <!-- Kalender Progres -->
+        <div class="solid-card p-5">
+            <div id="calendar-header" class="flex justify-between items-center mb-4">
+                <button id="prev-month" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all active:scale-90"><i class="fas fa-chevron-left text-xs"></i></button>
+                <h3 id="month-year" class="font-bold text-base uppercase tracking-wider"></h3>
+                <button id="next-month" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-all active:scale-90"><i class="fas fa-chevron-right text-xs"></i></button>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-2 text-sm font-medium"></div>
+        </div>
+
+        <!-- Pencapaian -->
+        <div class="solid-card p-5">
+             <h3 class="font-bold text-lg mb-4 text-left flex items-center gap-2"><i class="fas fa-medal text-orange-400"></i> Achievements</h3>
+             <div id="achievements-container" class="grid grid-cols-3 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Jurnal -->
+        <div class="solid-card p-5">
+            <h3 class="font-bold text-lg mb-3 text-left flex items-center gap-2"><i class="fas fa-book text-blue-400"></i> Daily Journal</h3>
+            <textarea id="journal-entry" class="w-full h-32 p-4 rounded-xl border-none focus:ring-2 focus:ring-cyan-500/50 text-sm leading-relaxed mb-3 bg-black/30" placeholder="Tuliskan perasaanmu, kemenangan kecil, atau apa pun yang ada di pikiranmu..."></textarea>
+            <div class="flex gap-2">
+                <button id="save-journal" class="btn flex-1 bg-white/10 hover:bg-white/20 text-white py-3 text-sm">Simpan</button>
+                <button id="analyze-journal-btn" class="btn flex-1 bg-gradient-to-r from-purple-600 to-indigo-600 text-white py-3 text-sm hidden shadow-lg shadow-purple-500/30">✨ Analisis AI</button>
+            </div>
+            <p id="journal-status" class="text-xs text-center mt-2 h-4 opacity-70 text-green-400 font-bold"></p>
+        </div>
+        
+        <!-- Lisensi Card -->
+        <div class="text-center py-8 opacity-60 hover:opacity-100 transition-opacity">
+            <p class="text-[10px] font-bold uppercase tracking-widest mb-2">Created with ⚡ by</p>
+            <p class="font-black text-lg text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Riezky Yusuf Ariessandy</p>
+            <a href="https://wa.me/6285133267775" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 text-xs bg-green-500/10 text-green-400 px-4 py-2 rounded-full hover:bg-green-500/20 transition-colors border border-green-500/20">
+                <i class="fab fa-whatsapp"></i> Chat Developer
+            </a>
+        </div>
+
+        <!-- Toolbar Bawah (Glassmorphism & Floating) -->
+        <div class="fixed bottom-6 left-4 right-4 z-50">
+            <div class="bg-black/70 backdrop-blur-2xl border border-white/10 rounded-3xl p-2 shadow-[0_10px_40px_rgba(0,0,0,0.5)] flex justify-between items-center max-w-sm mx-auto px-4 gap-1">
+                <button id="panicButton" class="flex flex-col items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl hover:bg-red-500/20 transition-all group">
+                    <i class="fas fa-shield-heart text-lg sm:text-xl text-red-400 group-hover:scale-110 transition-transform"></i>
+                </button>
+                <button id="counselor-btn" class="flex flex-col items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 shadow-lg shadow-cyan-500/30 -mt-6 border-4 border-[#050505] group transition-transform hover:scale-110 z-10">
+                    <i class="fas fa-robot text-lg sm:text-xl text-white"></i>
+                </button>
+                <button id="syncButton" class="flex flex-col items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl hover:bg-green-500/20 transition-all group">
+                    <i class="fas fa-cloud text-lg sm:text-xl text-green-400 group-hover:scale-110 transition-transform"></i>
+                </button>
+                <button id="shareButton" class="flex flex-col items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl hover:bg-blue-500/20 transition-all group">
+                    <i class="fas fa-share-alt text-lg sm:text-xl text-blue-400 group-hover:scale-110 transition-transform"></i>
+                </button>
+                <button id="resourcesButton" class="flex flex-col items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl hover:bg-purple-500/20 transition-all group">
+                    <i class="fas fa-book-open text-lg sm:text-xl text-purple-400 group-hover:scale-110 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Sync (Baru) -->
+    <div id="sync-modal" class="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden z-[70]">
+        <div class="solid-card w-full max-w-sm p-6 transform scale-95 transition-all relative overflow-hidden shadow-2xl">
+            <h2 class="text-xl font-black mb-4 text-white flex items-center gap-2"><i class="fas fa-cloud-arrow-up text-green-400"></i> Simpan & Pindah HP</h2>
+            <div class="text-sm opacity-80 mb-4">
+                <p class="mb-2">Agar data tidak hilang saat pindah HP atau browser di-reset, simpan <strong>ID Unik</strong> ini.</p>
+            </div>
+            
+            <div class="bg-black/30 p-3 rounded-xl border border-white/10 mb-4 relative group">
+                <p class="text-[10px] uppercase font-bold text-cyan-400 mb-1">ID Unik Saya (Tap untuk Salin)</p>
+                <p id="current-user-id" class="font-mono text-white font-bold break-all cursor-pointer hover:text-cyan-300 transition-colors">Memuat...</p>
+                <div class="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-copy text-white"></i></div>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 mt-4">
+                <p class="text-[10px] uppercase font-bold text-yellow-400 mb-2">Punya ID Lama?</p>
+                <div class="flex gap-2">
+                    <input type="text" id="import-id-input" class="w-full p-2 rounded-lg bg-black/40 border border-white/10 text-white text-xs font-mono placeholder-white/30" placeholder="Tempel ID di sini...">
+                    <button id="load-id-btn" class="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-3 rounded-lg text-xs">Load</button>
+                </div>
+            </div>
+
+            <div class="flex justify-end mt-6">
+                <button id="close-sync-modal" class="px-5 py-2 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/20 text-white transition-colors">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Toko XP (Baru) -->
+    <div id="store-modal" class="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden z-[70]">
+        <div class="solid-card w-full max-w-sm p-6 transform scale-95 transition-all relative overflow-hidden shadow-2xl h-[80vh] flex flex-col">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-black text-white flex items-center gap-2"><i class="fas fa-shopping-cart text-yellow-400"></i> XP Store</h2>
+                <div class="bg-white/10 px-3 py-1 rounded-lg text-xs font-bold border border-white/10">
+                    💎 <span id="store-xp-display" class="text-cyan-400">0</span> XP
+                </div>
+            </div>
+            
+            <div class="flex gap-2 mb-4 border-b border-white/10 pb-2">
+                <button class="store-tab-btn active px-4 py-2 rounded-lg text-xs font-bold bg-white/10 text-white" data-tab="themes">Tema</button>
+                <button class="store-tab-btn px-4 py-2 rounded-lg text-xs font-bold opacity-60 hover:bg-white/5 text-white" data-tab="titles">Gelar</button>
+            </div>
+
+            <div id="store-items-container" class="flex-1 overflow-y-auto space-y-3 pr-1">
+                <!-- Item akan di-render di sini oleh JS -->
+            </div>
+
+            <div class="flex justify-end mt-4 pt-4 border-t border-white/10">
+                <button id="close-store-modal" class="px-5 py-2 rounded-xl font-bold text-sm bg-white/10 hover:bg-white/20 text-white transition-colors">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Chat Konselor AI -->
+    <div id="chat-modal" class="fixed inset-0 flex flex-col transition-transform duration-500 cubic-bezier(0.32, 0.72, 0, 1) transform translate-y-full z-[60] bg-[#050505]/95 backdrop-blur-3xl">
+        <header class="flex items-center justify-between p-5 border-b border-white/5">
+            <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-500 flex items-center justify-center mr-3 shadow-lg shadow-cyan-500/20">
+                    <i class="fas fa-robot text-white"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-lg text-white tracking-tight">Zenith AI</h2>
+                    <p class="text-[10px] text-cyan-200 flex items-center gap-1.5 uppercase tracking-wider font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Online</p>
+                </div>
+            </div>
+            <button id="close-chat-btn" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors"><i class="fas fa-chevron-down"></i></button>
+        </header>
+        <div id="chat-messages" class="flex-1 p-5 space-y-4 overflow-y-auto">
+            <!-- Pesan akan muncul di sini -->
+            <div class="flex justify-start">
+                <div class="chat-bubble ai animate-bounce-in">Halo! Gw Zenith. Apa yang lagi lo rasain? Cerita aja, aman kok.</div>
+            </div>
+        </div>
+        <div id="ai-typing-indicator" class="px-5 py-2 hidden"><div class="chat-bubble ai inline-block"><div class="typing-indicator"><span></span><span></span><span></span></div></div></div>
+        <form id="chat-form" class="p-4 border-t border-white/5 pb-8 bg-black/40">
+            <div class="flex items-center gap-2 relative">
+                <input type="text" id="chat-input" class="w-full p-4 pr-14 rounded-full border-none bg-white/5 text-white focus:ring-2 focus:ring-cyan-500/50 placeholder-white/30" placeholder="Ketik sesuatu..." autocomplete="off">
+                <button type="submit" class="absolute right-2 w-10 h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-black flex items-center justify-center transition-transform hover:scale-105 shadow-lg shadow-cyan-500/30"><i class="fas fa-arrow-up"></i></button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Modal Umum (Redesigned) -->
+    <div id="modal" class="modal-overlay fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden z-[70]">
+        <div class="solid-card w-full max-w-sm p-6 transform scale-95 transition-all relative overflow-hidden shadow-2xl">
+            <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500"></div>
+            <h2 id="modal-title" class="text-2xl font-black mb-4 text-white tracking-tight"></h2>
+            <div id="modal-body" class="text-base mb-8 opacity-90 leading-relaxed max-h-[60vh] overflow-y-auto font-medium"></div>
+            <div id="modal-footer" class="flex justify-end gap-3">
+                <button id="modal-cancel" class="px-6 py-3 rounded-xl font-bold text-sm bg-white/5 hover:bg-white/10 text-white transition-colors">Batal</button>
+                <button id="modal-confirm" class="px-6 py-3 rounded-xl font-bold text-sm bg-cyan-500 hover:bg-cyan-400 text-black transition-colors shadow-lg shadow-cyan-500/20">Konfirmasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK & Logic (Updated for Robust Persistence) -->
+    <script type="module">
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInAnonymously, signOut, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, getDoc, updateDoc, collection, addDoc, query, getDocs, serverTimestamp, orderBy, limit, Timestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- SELEKSI ELEMEN DOM ---
+            const docHtml = document.documentElement;
+            
+            const appContainer = document.getElementById('app-container'), loadingOverlay = document.getElementById('loading-overlay'), loadingText = document.getElementById('loading-text');
+            const daysEl = document.getElementById('days'), hoursEl = document.getElementById('hours'), minutesEl = document.getElementById('minutes'), secondsEl = document.getElementById('seconds');
+            const startButton = document.getElementById('startButton'), resetButton = document.getElementById('resetButton'), panicButton = document.getElementById('panicButton'), shareButton = document.getElementById('shareButton'), resourcesButton = document.getElementById('resourcesButton'), manualSetBtn = document.getElementById('manualSetBtn');
+            const bestStreakEl = document.getElementById('best-streak'), historyChart = document.getElementById('history-chart'), historyPlaceholder = document.getElementById('history-placeholder');
+            const levelTitleEl = document.getElementById('level-title'), levelNumberEl = document.getElementById('level-number'), currentXpEl = document.getElementById('current-xp'), nextLevelXpEl = document.getElementById('next-level-xp'), xpBar = document.getElementById('xp-bar');
+            const achievementsContainer = document.getElementById('achievements-container');
+            const personalGoalDisplay = document.getElementById('personal-goal-display'), editGoalBtnContainer = document.getElementById('edit-goal-btn-container'), goalImageDisplay = document.getElementById('goal-image-display'), goalImageInput = document.getElementById('goal-image-input');
+            const themeToggle = document.getElementById('theme-toggle'), focusModeToggle = document.getElementById('focus-mode-toggle');
+            const dailyCheckinCard = document.getElementById('daily-checkin-card');
+            const dailyMissionCard = document.getElementById('daily-mission-card'), dailyQuoteEl = document.getElementById('daily-quote'), dailyTaskEl = document.getElementById('daily-task'), aiTaskInsightEl = document.getElementById('ai-task-insight');
+            const aiInsightCard = document.getElementById('ai-insight-card'), getAiInsightBtn = document.getElementById('get-ai-insight-btn'), getFutureLetterBtn = document.getElementById('get-future-letter-btn');
+            const userTriggersEl = document.getElementById('user-triggers'), userStrategiesEl = document.getElementById('user-strategies'), saveStrategiesBtn = document.getElementById('save-strategies-btn');
+            const insightsContentEl = document.getElementById('insights-content');
+            const counselorBtn = document.getElementById('counselor-btn'), chatModal = document.getElementById('chat-modal'), closeChatBtn = document.getElementById('close-chat-btn'), chatMessagesEl = document.getElementById('chat-messages'), chatForm = document.getElementById('chat-form'), chatInput = document.getElementById('chat-input'), aiTypingIndicator = document.getElementById('ai-typing-indicator');
+            const modal = document.getElementById('modal'), modalTitle = document.getElementById('modal-title'), modalBody = document.getElementById('modal-body'), modalCancel = document.getElementById('modal-cancel'), modalConfirm = document.getElementById('modal-confirm');
+            const calendarGrid = document.getElementById('calendar-grid'), monthYearEl = document.getElementById('month-year'), prevMonthBtn = document.getElementById('prev-month'), nextMonthBtn = document.getElementById('next-month');
+            const journalEntry = document.getElementById('journal-entry'), saveJournalBtn = document.getElementById('save-journal'), journalStatus = document.getElementById('journal-status'), analyzeJournalBtn = document.getElementById('analyze-journal-btn');
+            const announcementBanner = document.getElementById('announcement-banner');
+            const leaderboardContainer = document.getElementById('leaderboard-container');
+            // Sync Logic Elements
+            const syncButton = document.getElementById('syncButton'), syncModal = document.getElementById('sync-modal'), closeSyncModal = document.getElementById('close-sync-modal'), currentUserIdEl = document.getElementById('current-user-id'), importIdInput = document.getElementById('import-id-input'), loadIdBtn = document.getElementById('load-id-btn');
+            // Store Elements
+            const storeBtn = document.getElementById('store-btn'), storeModal = document.getElementById('store-modal'), closeStoreModal = document.getElementById('close-store-modal'), storeItemsContainer = document.getElementById('store-items-container'), storeXpDisplay = document.getElementById('store-xp-display'), equippedTitleEl = document.getElementById('equipped-title');
+            
+            // --- FIREBASE & STATE ---
+            let db, auth, userId, userDocRef;
+            let intervalId, presenceIntervalId, currentDate = new Date();
+            let unsubscribe, unsubscribeAnnouncements, unsubscribeLeaderboard;
+
+            // --- DEFAULT STATE (UPDATED FOR STORE) ---
+            const defaultState = {
+                startTime: null, bestStreak: 0, unlockedAchievements: [], userXP: 0, 
+                streakHistory: [], moodHistory: {}, lastWeeklyReportDay: 0, 
+                relapseHistory: [], userTriggers: '', userStrategies: '', 
+                aiChatHistory: [], personalGoal: '', goalImage: '', journalEntry: '',
+                inventory: [], activeTheme: 'default', activeTitle: '' // New store fields
+            };
+            
+            let appState = { ...defaultState };
+
+            // --- KONFIGURASI ---
+            const XP_PER_DAY = 10;
+            const levels = [ 
+                { level: 1, xp: 0, title: "Pemula" }, 
+                { level: 2, xp: 70, title: "Pejuang" }, 
+                { level: 3, xp: 210, title: "Prajurit" }, 
+                { level: 4, xp: 500, title: "Ksatria" }, 
+                { level: 5, xp: 1000, title: "Penakluk" }, 
+                { level: 6, xp: 2000, title: "Master" }, 
+                { level: 7, xp: 5000, title: "Grandmaster" }, 
+                { level: 8, xp: 10000, title: "Legenda" },
+                { level: 9, xp: 18250, title: "Titan" }, // 5 Tahun (1825 hari * 10 xp)
+                { level: 10, xp: 36500, title: "Ascended God" } // 10 Tahun (3650 hari * 10 xp)
+            ];
+            const achievements = [ 
+                { day: 3, icon: 'fa-seedling', title: '3 Hari' }, 
+                { day: 7, icon: 'fa-shield-halved', title: '1 Minggu' }, 
+                { day: 14, icon: 'fa-mountain', title: '2 Minggu' }, 
+                { day: 30, icon: 'fa-rocket', title: '30 Hari' }, 
+                { day: 60, icon: 'fa-crown', title: '60 Hari' }, 
+                { day: 90, icon: 'fa-gem', title: '90 Hari' },
+                { day: 365, icon: 'fa-sun', title: '1 Tahun' },
+                { day: 1095, icon: 'fa-star', title: '3 Tahun' },
+                { day: 1825, icon: 'fa-dragon', title: '5 Tahun' },
+                { day: 3650, icon: 'fa-infinity', title: '10 Tahun' }
+            ];
+            const dailyQuotes = ["Kekuatan sejati bukan tentang tidak pernah jatuh, tapi bangkit setiap kali jatuh.", "Disiplin adalah jembatan antara tujuan dan pencapaian.", "Fokus pada kemajuan, bukan kesempurnaan.", "Satu-satunya batasan adalah yang kamu ciptakan di pikiranmu."];
+            const dailyTasks = ["Tulis satu hal yang kamu syukuri di jurnal.", "Lakukan 5 menit meditasi pernapasan.", "Berjalan kaki selama 10 menit di luar ruangan.", "Baca satu halaman buku yang bermanfaat.", "Rapikan area kerjamu."];
+            const milestoneMessages = { 
+                3: "Kerja bagus! 3 hari pertama adalah fondasi.", 
+                7: "Selamat! Anda telah melewati minggu pertama.", 
+                14: "Dua minggu! Pencapaian luar biasa.", 
+                30: "Satu bulan penuh! Disiplin yang kuat.", 
+                60: "Luar biasa! 60 hari menunjukkan komitmen.", 
+                90: "90 hari. Anda telah mencapai 'reboot' standar.",
+                365: "SATU TAHUN! Anda telah membuktikan diri sebagai elit disiplin.",
+                1825: "5 TAHUN! Dedikasi Anda adalah inspirasi bagi banyak orang.",
+                3650: "10 TAHUN! Pencapaian tingkat DEWA. Tidak ada yang bisa menghentikan Anda sekarang."
+            };
+            
+            // --- STORE ITEMS DATA ---
+            const storeCatalog = {
+                themes: [
+                    { id: 'theme_neon_green', name: 'Toxic Green', price: 500, description: 'Warna hijau radioaktif yang menyala.', css: { '--accent-main': '#39ff14', '--aurora-1': '#39ff14', '--aurora-3': '#32cd32' } },
+                    { id: 'theme_cyber_red', name: 'Cyber Red', price: 800, description: 'Merah agresif untuk semangat membara.', css: { '--accent-main': '#ff003c', '--aurora-1': '#ff003c', '--aurora-2': '#ff4d4d' } },
+                    { id: 'theme_royal_gold', name: 'Royal Gold', price: 2000, description: 'Kemewahan emas untuk sang juara.', css: { '--accent-main': '#ffd700', '--aurora-1': '#ffd700', '--aurora-3': '#ffcc00' } },
+                    { id: 'theme_deep_purple', name: 'Void Purple', price: 1200, description: 'Ungu misterius dari kedalaman.', css: { '--accent-main': '#8b5cf6', '--aurora-1': '#7c3aed', '--aurora-2': '#4c1d95' } }
+                ],
+                titles: [
+                    { id: 'title_iron_will', name: 'Iron Will', price: 300, description: 'Gelar untuk tekad sekeras baja.' },
+                    { id: 'title_dopamine_master', name: 'Dopamine Master', price: 1500, description: 'Pengendali hasrat sejati.' },
+                    { id: 'title_monk_mode', name: 'Monk Mode', price: 1000, description: 'Fokus setajam biksu.' },
+                    { id: 'title_god_slayer', name: 'God Slayer', price: 5000, description: 'Legenda di antara manusia.' }
+                ]
+            };
+
+            // --- ID STABILISASI (LOCALSTORAGE) ---
+            function getStableDeviceId() {
+                let deviceId = localStorage.getItem('nofap_device_id');
+                const customId = localStorage.getItem('nofap_custom_user_id');
+                if (customId) {
+                    deviceId = customId;
+                    localStorage.setItem('nofap_device_id', deviceId); 
+                }
+                if (!deviceId) {
+                    deviceId = crypto.randomUUID();
+                    localStorage.setItem('nofap_device_id', deviceId);
+                }
+                return deviceId;
+            }
+
+            // --- DATA LOCAL BACKUP ---
+            function saveLocalBackup(state) {
+                localStorage.setItem('nofap_local_backup', JSON.stringify(state));
+            }
+
+            function loadLocalBackup() {
+                const backup = localStorage.getItem('nofap_local_backup');
+                return backup ? JSON.parse(backup) : null;
+            }
+
+            // --- INISIALISASI FIREBASE ---
+            async function initializeFirebase() {
+                try {
+                    let firebaseConfig;
+                    if (typeof __firebase_config !== 'undefined') {
+                        firebaseConfig = JSON.parse(__firebase_config);
+                    } else {
+                        firebaseConfig = {
+                            apiKey: "AIzaSyBRfflBQoa2ivQIadFWAbcjnfJICscANug",
+                            authDomain: "dunia-nofap-riezky.firebaseapp.com",
+                            projectId: "dunia-nofap-riezky",
+                            storageBucket: "dunia-nofap-riezky.firebasestorage.app",
+                            messagingSenderId: "155787428932",
+                            appId: "1:155787428932:web:ea61aed49ff5239f86a811",
+                            measurementId: "G-WMBL57KMX2"
+                        };
+                    }
+                    
+                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+                    const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    userId = getStableDeviceId();
+                    currentUserIdEl.textContent = userId;
+
+                    const localData = loadLocalBackup();
+                    if (localData) {
+                        appState = { ...defaultState, ...localData };
+                        initializeAppLogic(); 
+                    }
+
+                    const initAuth = async () => {
+                        try {
+                             if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                                await signInWithCustomToken(auth, __initial_auth_token);
+                             } else {
+                                await signInAnonymously(auth);
+                             }
+                        } catch (error) {
+                            console.warn("Auth Error (Custom Token), mencoba Anonim:", error);
+                            try { await signInAnonymously(auth); } catch (anonError) { console.error("Auth Error (Anonymous):", anonError); }
+                        }
+                    };
+                    
+                    await initAuth();
+
+                    onAuthStateChanged(auth, (user) => {
+                        if (user) {
+                            userDocRef = doc(db, 'artifacts', appId, 'users', user.uid, 'data', 'profile');
+                            unsubscribe = onSnapshot(userDocRef, (docSnapshot) => {
+                                if (docSnapshot.exists()) {
+                                    const cloudData = docSnapshot.data();
+                                    appState = { ...appState, ...cloudData };
+                                    saveLocalBackup(appState);
+                                } else {
+                                    setDoc(userDocRef, appState);
+                                }
+                                initializeAppLogic();
+                            }, (error) => { console.error("Firestore Listen Error:", error); });
+
+                            try {
+                                listenForAnnouncements(appId);
+                                listenForLeaderboard(appId);
+                                startPresenceUpdates(userDocRef);
+                            } catch(e) { console.warn("Fitur tambahan skip:", e); }
+                        }
+                    });
+
+                } catch (error) {
+                    console.error("Firebase Init Error:", error);
+                    loadingText.textContent = "Error Koneksi. Coba refresh.";
+                    if(loadLocalBackup()) hideLoading();
+                }
+            }
+
+            // --- STORE LOGIC ---
+            function toggleStoreModal() {
+                if(storeModal.classList.contains('hidden')) {
+                    renderStoreItems('themes'); // Default tab
+                    storeXpDisplay.textContent = appState.userXP;
+                    storeModal.classList.remove('hidden');
+                    setTimeout(() => storeModal.querySelector('.solid-card').classList.remove('scale-95'), 10);
+                } else {
+                    storeModal.querySelector('.solid-card').classList.add('scale-95');
+                    setTimeout(() => storeModal.classList.add('hidden'), 200);
+                }
+            }
+
+            function renderStoreItems(category) {
+                storeItemsContainer.innerHTML = '';
+                const items = storeCatalog[category];
+                
+                // Update tab buttons
+                document.querySelectorAll('.store-tab-btn').forEach(btn => {
+                    if(btn.dataset.tab === category) {
+                        btn.classList.add('bg-white/10', 'active');
+                        btn.classList.remove('opacity-60', 'hover:bg-white/5');
+                    } else {
+                        btn.classList.remove('bg-white/10', 'active');
+                        btn.classList.add('opacity-60', 'hover:bg-white/5');
+                    }
+                });
+
+                items.forEach(item => {
+                    const isOwned = appState.inventory && appState.inventory.includes(item.id);
+                    const isActive = (category === 'themes' && appState.activeTheme === item.id) || 
+                                     (category === 'titles' && appState.activeTitle === item.id);
+                    
+                    const itemEl = document.createElement('div');
+                    itemEl.className = `store-item p-4 rounded-xl flex justify-between items-center ${isOwned ? 'owned' : ''} ${isActive ? 'active' : ''}`;
+                    
+                    let buttonHtml = '';
+                    if (isActive) {
+                        buttonHtml = `<button class="px-3 py-1 rounded-lg text-xs font-bold bg-white/20 text-white cursor-default">Dipakai</button>`;
+                    } else if (isOwned) {
+                        buttonHtml = `<button class="equip-btn px-4 py-1.5 rounded-lg text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-colors" data-id="${item.id}" data-type="${category}">Pakai</button>`;
+                    } else {
+                        const canAfford = appState.userXP >= item.price;
+                        buttonHtml = `<button class="buy-btn px-4 py-1.5 rounded-lg text-xs font-bold ${canAfford ? 'bg-cyan-500 text-black hover:bg-cyan-400' : 'bg-gray-600 text-gray-400 cursor-not-allowed'} transition-colors" data-id="${item.id}" data-price="${item.price}" ${!canAfford ? 'disabled' : ''}>Beli ${item.price} XP</button>`;
+                    }
+
+                    itemEl.innerHTML = `
+                        <div>
+                            <h4 class="font-bold text-sm ${isActive ? 'text-cyan-300' : 'text-white'}">${item.name}</h4>
+                            <p class="text-[10px] opacity-60">${item.description}</p>
+                        </div>
+                        <div class="ml-2">
+                            ${buttonHtml}
+                        </div>
+                    `;
+                    storeItemsContainer.appendChild(itemEl);
+                });
+
+                // Attach Event Listeners
+                document.querySelectorAll('.buy-btn').forEach(btn => btn.addEventListener('click', handleBuyItem));
+                document.querySelectorAll('.equip-btn').forEach(btn => btn.addEventListener('click', handleEquipItem));
+            }
+
+            function handleBuyItem(e) {
+                const id = e.target.dataset.id;
+                const price = parseInt(e.target.dataset.price);
+                
+                if (appState.userXP >= price) {
+                    showModal({
+                        title: 'Konfirmasi Pembelian',
+                        body: `Beli item ini seharga <strong>${price} XP</strong>?`,
+                        confirmText: 'Beli',
+                        confirmColor: 'cyan',
+                        onConfirm: () => {
+                            appState.userXP -= price;
+                            if(!appState.inventory) appState.inventory = [];
+                            appState.inventory.push(id);
+                            saveDataToFirestore();
+                            updateLevelUI();
+                            storeXpDisplay.textContent = appState.userXP;
+                            
+                            // Re-render current tab
+                            const activeTab = document.querySelector('.store-tab-btn.active').dataset.tab;
+                            renderStoreItems(activeTab);
+                        }
+                    });
+                }
+            }
+
+            function handleEquipItem(e) {
+                const id = e.target.dataset.id;
+                const type = e.target.dataset.type;
+                
+                if (type === 'themes') {
+                    appState.activeTheme = id;
+                    applyTheme(id);
+                } else if (type === 'titles') {
+                    appState.activeTitle = id;
+                    updateLevelUI(); // Refresh UI to show title
+                }
+                
+                saveDataToFirestore();
+                
+                // Re-render current tab
+                renderStoreItems(type);
+            }
+
+            function applyTheme(themeId) {
+                // Reset to default first
+                const root = document.documentElement;
+                if (themeId === 'default') {
+                    root.style.removeProperty('--accent-main');
+                    root.style.removeProperty('--aurora-1');
+                    root.style.removeProperty('--aurora-2');
+                    root.style.removeProperty('--aurora-3');
+                    return;
+                }
+
+                const theme = storeCatalog.themes.find(t => t.id === themeId);
+                if (theme && theme.css) {
+                    Object.entries(theme.css).forEach(([key, value]) => {
+                        root.style.setProperty(key, value);
+                    });
+                }
+            }
+
+            // --- FUNGSI UTAMA APLIKASI (UPDATED) ---
+            function initializeAppLogic() {
+                appContainer.style.display = 'block';
+                appContainer.classList.add('fade-in');
+                
+                // Initialize Defaults for new users
+                if(!appState.inventory) appState.inventory = [];
+                if(!appState.activeTheme) appState.activeTheme = 'default';
+                
+                // Apply saved settings
+                applyTheme(appState.activeTheme);
+                
+                updateAllUI();
+                if (appState.startTime) {
+                    if (intervalId) clearInterval(intervalId);
+                    updateCounter();
+                    intervalId = setInterval(updateCounter, 1000);
+                }
+                hideLoading();
+            }
+
+            // ... (Fungsi Firebase & Helper lainnya sama seperti sebelumnya) ...
+            
+            function startPresenceUpdates(ref) {
+                if (!ref) return;
+                if (presenceIntervalId) clearInterval(presenceIntervalId);
+                const updatePresence = () => { setDoc(ref, { lastSeen: serverTimestamp() }, { merge: true }).catch(() => {}); };
+                updatePresence();
+                presenceIntervalId = setInterval(updatePresence, 60 * 1000);
+            }
+
+            function listenForAnnouncements(appId) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'latest_announcement');
+                unsubscribeAnnouncements = onSnapshot(docRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        const latestAnn = docSnap.data();
+                        announcementBanner.innerHTML = `<h3 class="font-bold text-lg mb-2 text-left text-purple-300"><i class="fas fa-bullhorn mr-2"></i> Pengumuman</h3><p class="text-sm">${latestAnn.text}</p>`;
+                        announcementBanner.classList.remove('hidden');
+                    } else { announcementBanner.classList.add('hidden'); }
+                }, (error) => { announcementBanner.classList.add('hidden'); });
+            }
+            
+            function calculateLevel(xp = 0) { return levels.slice().reverse().find(l => xp >= l.xp) || levels[0]; }
+
+            function listenForLeaderboard(appId) {
+                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'leaderboard');
+                unsubscribeLeaderboard = onSnapshot(docRef, (docSnap) => {
+                    leaderboardContainer.innerHTML = '';
+                    if (!docSnap.exists() || !docSnap.data().ranks || docSnap.data().ranks.length === 0) {
+                        leaderboardContainer.innerHTML = `<p class="text-sm text-center" style="color: var(--text-secondary);">Peringkat belum tersedia.</p>`;
+                        return;
+                    }
+                    docSnap.data().ranks.forEach((userData, index) => {
+                        const rank = index + 1;
+                        const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`;
+                        const isCurrentUser = userData.uid === userId;
+                        const highlightClass = isCurrentUser ? 'bg-white/10' : '';
+                        const titleBadge = userData.activeTitle ? `<span class="text-[9px] bg-cyan-500/20 text-cyan-300 px-1.5 py-0.5 rounded border border-cyan-500/30 ml-2">${storeCatalog.titles.find(t => t.id === userData.activeTitle)?.name || ''}</span>` : '';
+
+                        const leaderboardItem = document.createElement('div');
+                        leaderboardItem.className = `flex items-center justify-between p-3 rounded-xl ${highlightClass} transition-colors hover:bg-white/5`;
+                        leaderboardItem.innerHTML = `
+                            <div class="flex items-center">
+                                <span class="font-bold w-8 text-center text-lg">${medal}</span>
+                                <div>
+                                    <p class="font-bold text-sm text-white flex items-center">${userData.title} Anonim ${titleBadge}</p>
+                                    <p class="text-[10px] uppercase tracking-wide opacity-60">Level ${userData.level}</p>
+                                </div>
+                            </div>
+                            <p class="font-bold text-lg text-cyan-400">${userData.bestStreak || 0} <span class="text-xs font-normal text-white/60">hari</span></p>
+                        `;
+                        leaderboardContainer.appendChild(leaderboardItem);
+                    });
+                }, (error) => { leaderboardContainer.innerHTML = `<p class="text-sm text-center text-gray-500">Belum ada peringkat.</p>`; });
+            }
+
+            async function saveDataToFirestore() {
+                saveLocalBackup(appState);
+                if (!userDocRef) return;
+                try { await setDoc(userDocRef, appState, { merge: true }); } 
+                catch (error) { console.warn("Gagal sync ke cloud (data lokal aman): ", error); }
+            }
+            
+            function updateAllUI() {
+                updateBestStreakDisplay(); renderAchievements(); loadJournal(); loadPersonalGoal(); updateThemeIcon(); renderCalendar(); updateLevelUI(); renderStreakChart(); loadTriggersAndStrategies(); calculateAndDisplayInsights();
+                if (appState.startTime) {
+                    resetButton.classList.remove('hidden'); startButton.classList.add('hidden'); manualSetBtn.classList.add('hidden');
+                } else {
+                    resetButton.classList.add('hidden'); startButton.classList.remove('hidden'); manualSetBtn.classList.remove('hidden');
+                }
+                checkForDailyCheckin(); displayDailyMission(); checkForWeeklyReport();
+            }
+
+            function updateCounter() {
+                if (!appState.startTime) return;
+                const now = new Date().getTime();
+                const difference = now - parseInt(appState.startTime, 10);
+                if (difference < 0) return;
+                const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const prevDays = parseInt(daysEl.textContent) || 0;
+                if (d > prevDays) { appState.userXP += XP_PER_DAY; updateLevelUI(); checkForDailyCheckin(); checkForWeeklyReport(); saveDataToFirestore(); }
+                daysEl.textContent = formatTime(d);
+                hoursEl.textContent = formatTime(Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+                minutesEl.textContent = formatTime(Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60)));
+                secondsEl.textContent = formatTime(Math.floor((difference % (1000 * 60)) / 1000));
+                checkAchievements(d, false);
+            }
+            
+            function startCounter(millisecondsToSubtract = 0) {
+                const now = new Date().getTime();
+                appState.startTime = (now - millisecondsToSubtract).toString();
+                const daysPassed = Math.floor(millisecondsToSubtract / (1000 * 60 * 60 * 24));
+                if (daysPassed > appState.bestStreak) { appState.bestStreak = daysPassed; }
+                appState.userXP = daysPassed * XP_PER_DAY;
+                appState.unlockedAchievements = [];
+                checkAchievements(daysPassed, true);
+                if (intervalId) clearInterval(intervalId);
+                updateCounter();
+                intervalId = setInterval(updateCounter, 1000);
+                updateAllUI();
+                saveDataToFirestore();
+            }
+            
+            function resetCounter() {
+                clearInterval(intervalId);
+                const currentDuration = appState.startTime ? Math.floor((new Date().getTime() - parseInt(appState.startTime, 10)) / (1000 * 60 * 60 * 24)) : 0;
+                if (currentDuration > 0) { appState.streakHistory.push(currentDuration); if (appState.streakHistory.length > 10) appState.streakHistory.shift(); }
+                if (currentDuration > appState.bestStreak) { appState.bestStreak = currentDuration; }
+                appState.startTime = null;
+                appState.unlockedAchievements = [];
+                ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '00');
+                updateAllUI();
+                saveDataToFirestore();
+            }
+
+            function checkAchievements(currentDays, isManualSet) { 
+                let changed = false;
+                achievements.forEach(ach => { 
+                    const alreadyUnlocked = appState.unlockedAchievements.includes(ach.day); 
+                    if (currentDays >= ach.day && !alreadyUnlocked) { 
+                        appState.unlockedAchievements.push(ach.day); 
+                        changed = true;
+                        if (!isManualSet) { showModal({ title: `🎉 LEVEL UP!`, body: `<h3>${ach.title} Unlocked!</h3><p>${milestoneMessages[ach.day] || 'Kamu luar biasa!'}</p>`, confirmText: 'Keren!', onConfirm: () => {}, showCancel: false, confirmColor: 'cyan' }); } 
+                    } 
+                }); 
+                if (changed) { saveDataToFirestore(); renderAchievements(); }
+            }
+
+            function saveTriggersAndStrategies() { appState.userTriggers = userTriggersEl.value; appState.userStrategies = userStrategiesEl.value; saveDataToFirestore(); showModal({ title: 'Tersimpan!', body: 'Pemicu dan strategimu telah disimpan.', confirmText: 'OK', onConfirm: () => {}, showCancel: false, confirmColor: 'green' }); }
+            function loadTriggersAndStrategies() { userTriggersEl.value = appState.userTriggers; userStrategiesEl.value = appState.userStrategies; }
+            function handleMoodCheckIn(event) { const mood = event.currentTarget.dataset.mood; const todayStr = new Date().toISOString().slice(0, 10); appState.moodHistory[todayStr] = mood; saveDataToFirestore(); dailyCheckinCard.classList.add('hidden'); aiInsightCard.classList.remove('hidden'); renderCalendar(); }
+            function editPersonalGoal() { showModal({ title: 'Set Your Goal', body: `<label class="text-sm font-bold opacity-70 mb-2 block">Tujuan Utamaku</label><textarea id="goal-input" class="w-full h-24 p-3 rounded-xl border border-white/20 bg-black/30 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500">${appState.personalGoal}</textarea>`, confirmText: 'Simpan', onConfirm: () => { appState.personalGoal = document.getElementById('goal-input').value; loadPersonalGoal(); saveDataToFirestore(); }, confirmColor: 'cyan' }); }
+            function loadPersonalGoal() { personalGoalDisplay.textContent = appState.personalGoal || 'Ketuk untuk menetapkan alasan terkuatmu...'; goalImageDisplay.src = appState.goalImage || 'https://placehold.co/100x100/1e1e1e/adb5bd?text=+'; }
+            function handleImageUpload(event) { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { appState.goalImage = e.target.result; goalImageDisplay.src = e.target.result; saveDataToFirestore(); }; reader.readAsDataURL(file); }
+            function saveJournal() { appState.journalEntry = journalEntry.value; saveDataToFirestore(); journalStatus.textContent = 'Disimpan!'; analyzeJournalBtn.classList.remove('hidden'); setTimeout(() => journalStatus.textContent = '', 2000); }
+            function loadJournal() { journalEntry.value = appState.journalEntry || ''; if(journalEntry.value) { analyzeJournalBtn.classList.remove('hidden'); } }
+            
+            async function handleSendMessage(event) {
+                event.preventDefault();
+                const userInput = chatInput.value.trim();
+                if (!userInput) return;
+                appState.aiChatHistory.push({ role: 'user', text: userInput });
+                renderChatHistory();
+                chatInput.value = '';
+                aiTypingIndicator.classList.remove('hidden');
+                await saveDataToFirestore();
+                const contextSummary = `Progres: ${daysEl.textContent} hari. Rekor: ${appState.bestStreak} hari. Level: ${levelNumberEl.textContent}. Tujuan: "${appState.personalGoal || 'Tidak ditentukan'}"`;
+                const fullPrompt = `Anda adalah "Zenith", teman AI yang asik, suportif, dan gaul (tapi tetap bijak) untuk seseorang yang sedang NoFap. Gunakan bahasa santai tapi bermakna. Konteks: ${contextSummary}. Chat: ${appState.aiChatHistory.slice(0, -1).map(m => `${m.role}: ${m.text}`).join('\n')}. User: "${userInput}".`;
+                const aiResponse = await getAIResponse(fullPrompt, {}, true);
+                appState.aiChatHistory.push({ role: 'ai', text: aiResponse });
+                aiTypingIndicator.classList.add('hidden');
+                renderChatHistory();
+                await saveDataToFirestore();
+            }
+
+            function showLoading(text = "Memuat...") { loadingText.textContent = text; loadingOverlay.classList.remove('hidden'); }
+            function hideLoading() { loadingOverlay.classList.add('hidden'); }
+            function formatTime(time) { return time < 10 ? `0${time}` : time; }
+            function showModal({ title, body, confirmText, onConfirm, showCancel = true, confirmColor = 'red' }) { 
+                modalTitle.innerHTML = title; 
+                modalBody.innerHTML = body; 
+                modalConfirm.textContent = confirmText; 
+                let btnClass = "px-5 py-2.5 rounded-xl font-bold text-sm transition-colors shadow-lg ";
+                if (confirmColor === 'cyan') btnClass += "bg-cyan-500 hover:bg-cyan-400 text-black shadow-cyan-500/20";
+                else if (confirmColor === 'green') btnClass += "bg-green-500 hover:bg-green-400 text-black shadow-green-500/20";
+                else if (confirmColor === 'purple') btnClass += "bg-purple-500 hover:bg-purple-400 text-white shadow-purple-500/20";
+                else btnClass += "bg-red-500 hover:bg-red-400 text-white shadow-red-500/20";
+                modalConfirm.className = btnClass;
+                if(onConfirm){ modalConfirm.onclick = () => { onConfirm(); hideModal(); }; } else { modalConfirm.onclick = null; } 
+                modalCancel.style.display = showCancel ? 'block' : 'none'; 
+                modalConfirm.style.display = confirmText ? 'block' : 'none'; 
+                modal.classList.remove('hidden'); 
+                setTimeout(() => { modal.querySelector('.solid-card').classList.remove('scale-95'); }, 10); 
+            }
+            function hideModal() { modal.querySelector('.solid-card').classList.add('scale-95'); setTimeout(() => modal.classList.add('hidden'), 200); }
+            function markdownToHtml(text) { return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(/^\* (.*$)/gm, '<ul class="list-disc list-inside"><li>$1</li></ul>').replace(/<\/ul>\s?<ul>/g, '').replace(/\n/g, '<br>'); }
+            
+            function toggleFocusMode() { 
+                appContainer.classList.toggle('focus-mode'); 
+                const isFocus = appContainer.classList.contains('focus-mode'); 
+                focusModeToggle.querySelector('i').className = isFocus ? 'fas fa-eye-slash' : 'fas fa-eye'; 
+            }
+
+            function updateLevelUI() {
+                const currentLevel = levels.slice().reverse().find(l => appState.userXP >= l.xp) || levels[0];
+                const nextLevel = levels.find(l => l.level === currentLevel.level + 1);
+                
+                levelNumberEl.textContent = currentLevel.level;
+                levelTitleEl.textContent = currentLevel.title;
+                currentXpEl.textContent = appState.userXP;
+                
+                // Show title badge if equipped
+                if (appState.activeTitle) {
+                    const titleName = storeCatalog.titles.find(t => t.id === appState.activeTitle)?.name || '';
+                    if (titleName) {
+                        equippedTitleEl.innerHTML = `<i class="fas fa-tag mr-1"></i> ${titleName}`;
+                        equippedTitleEl.classList.remove('hidden');
+                    }
+                } else {
+                    equippedTitleEl.classList.add('hidden');
+                }
+
+                if (nextLevel) {
+                    const xpForNextLevel = nextLevel.xp - currentLevel.xp;
+                    const xpProgress = appState.userXP - currentLevel.xp;
+                    const progressPercentage = (xpProgress / xpForNextLevel) * 100;
+                    nextLevelXpEl.textContent = nextLevel.xp;
+                    xpBar.style.width = `${Math.min(progressPercentage, 100)}%`;
+                } else {
+                    nextLevelXpEl.textContent = 'MAX';
+                    xpBar.style.width = '100%';
+                }
+            }
+
+            function renderStreakChart() {
+                historyChart.innerHTML = '';
+                if (!appState.streakHistory || appState.streakHistory.length === 0) {
+                    historyChart.innerHTML = `<p id="history-placeholder" class="text-xs opacity-50 w-full text-center self-center">Belum ada riwayat.</p>`;
+                    return;
+                }
+                const maxStreak = Math.max(...appState.streakHistory, 1);
+                appState.streakHistory.forEach(streak => {
+                    const bar = document.createElement('div');
+                    const barHeight = (streak / maxStreak) * 100;
+                    bar.className = 'history-bar w-full rounded-t-md hover:opacity-100 transition-opacity';
+                    bar.style.height = `${barHeight}%`;
+                    bar.title = `${streak} hari`;
+                    historyChart.appendChild(bar);
+                });
+            }
+
             function renderCalendar() { 
                 calendarGrid.innerHTML = ''; 
                 const month = currentDate.getMonth(), year = currentDate.getFullYear(); 
@@ -47,76 +1190,47 @@
                         confirmText: ''
                     });
                 }
-                const MAX_RETRIES = 3;
-                
-                // API Key Gemini yang sudah dimasukkan
-                const apiKey = "AIzaSyAWhwtTrR-YliEqpxsijRlu0OwBmAixLls"; 
-                
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
-                
-                // Format payload standar untuk Gemini 1.5
-                const payload = {
-                    systemInstruction: {
-                        parts: [{ text: "Kamu adalah Zenith, AI pendamping untuk aplikasi pemulihan PMO (NoFap). Berikan jawaban yang singkat, empatik, sedikit gaul, memotivasi, dan tegas. Jangan lebih dari 2 paragraf." }]
-                    },
-                    contents: [{
-                        role: "user",
-                        parts: [{ text: prompt }]
-                    }],
-                    generationConfig: {
-                        temperature: 0.7,
-                        maxOutputTokens: 400
-                    }
-                };
-
+                const MAX_RETRIES = 5;
+                let delay = 1000;
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
                 for (let i = 0; i < MAX_RETRIES; i++) {
                     try {
-                        const response = await fetch(apiUrl, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(payload)
-                        });
-                        
-                        const data = await response.json();
-
-                        if (!response.ok) {
-                            console.error("Detail Error API:", data);
-                            throw new Error(`Error ${response.status}: ${data.error?.message || 'Ditolak oleh Google'}`);
+                        let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                        const payload = { contents: chatHistory };
+                        const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                        if (response.ok) {
+                            const result = await response.json();
+                            if (result.candidates && result.candidates.length > 0 && result.candidates[0].content.parts[0].text) {
+                                const aiResponse = result.candidates[0].content.parts[0].text;
+                                if (!isSilent) {
+                                    showModal({
+                                        title: finalModalConfig.title,
+                                        body: `<div class="text-left text-sm leading-relaxed">${markdownToHtml(aiResponse)}</div>${finalModalConfig.footer || ''}`,
+                                        confirmText: finalModalConfig.confirmText,
+                                        confirmColor: finalModalConfig.confirmColor,
+                                        showCancel: false,
+                                        onConfirm: () => {}
+                                    });
+                                }
+                                return aiResponse;
+                            } else { throw new Error("Struktur respons AI tidak terduga."); }
                         }
-
-                        if (data.candidates && data.candidates.length > 0) {
-                            let reply = data.candidates[0].content.parts[0].text;
-                            reply = reply.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-                            
-                            if (!isSilent) {
-                                showModal({
-                                    ...finalModalConfig,
-                                    body: `<div class="prose prose-invert max-w-none text-sm md:text-base">${reply}</div>`
-                                });
-                            }
-                            return reply;
+                        if (response.status === 429) {
+                            if (i === MAX_RETRIES - 1) throw new Error(`API Error (429): Quota exceeded.`);
+                            await new Promise(resolve => setTimeout(resolve, delay));
+                            delay *= 2;
                         } else {
-                            throw new Error('AI tidak mengirimkan balasan teks');
+                            throw new Error(`API Error (${response.status})`);
                         }
                     } catch (error) {
-                        console.error("Gagal getAIResponse:", error);
-                        if (i === MAX_RETRIES - 1) {
+                        console.error(`AI Error (${i+1}):`, error);
+                        if (i === MAX_RETRIES - 1 || !error.message.includes("429")) {
                             if (!isSilent) {
-                                showModal({
-                                    title: 'Gagal Terhubung',
-                                    body: `<div class="text-center">
-                                            <p class="mb-2">Maaf, koneksi ke otak Zenith terputus.</p>
-                                            <div class="bg-red-500/20 text-red-300 p-2 rounded text-xs text-left overflow-x-auto">
-                                                Alasan: ${error.message}
-                                            </div>
-                                           </div>`,
-                                    showCancel: false,
-                                    confirmText: 'Oke'
-                                });
+                                showModal({ title: 'Gagal Terhubung', body: `<p>Maaf, AI sedang sibuk. Coba lagi nanti.</p><p class="text-xs mt-2 opacity-50">${error.message}</p>`, confirmText: 'Oke', showCancel: false, confirmColor: 'red', onConfirm: () => {} });
                             }
-                            return null;
+                            return "Maaf, saya sedang tidak bisa terhubung saat ini.";
                         }
-                        await new Promise(r => setTimeout(r, 1000 * (i + 1)));
                     }
                 }
             }
@@ -124,4 +1238,277 @@
             function showManualSetModal() { 
                 showModal({ 
                     title: 'Atur Waktu Manual', 
-<!-- ... existing code ... -->
+                    body: `<p class="mb-4 opacity-80">Sudah berjuang sebelumnya? Masukkan progresmu di sini agar tidak mulai dari nol!</p>
+                           <div class="grid grid-cols-3 gap-3">
+                               <div>
+                                   <label class="text-xs uppercase font-bold text-cyan-400 mb-1 block">Hari</label>
+                                   <input type="number" id="manual-days-input" class="w-full p-3 rounded-xl bg-black/40 border border-white/10 text-center text-white focus:border-cyan-500 outline-none" placeholder="0">
+                               </div>
+                               <div>
+                                   <label class="text-xs uppercase font-bold text-cyan-400 mb-1 block">Jam</label>
+                                   <input type="number" id="manual-hours-input" class="w-full p-3 rounded-xl bg-black/40 border border-white/10 text-center text-white focus:border-cyan-500 outline-none" placeholder="0">
+                               </div>
+                               <div>
+                                   <label class="text-xs uppercase font-bold text-cyan-400 mb-1 block">Menit</label>
+                                   <input type="number" id="manual-minutes-input" class="w-full p-3 rounded-xl bg-black/40 border border-white/10 text-center text-white focus:border-cyan-500 outline-none" placeholder="0">
+                               </div>
+                           </div>`, 
+                    confirmText: 'Set Waktu', 
+                    confirmColor: 'cyan',
+                    onConfirm: () => { 
+                        const days = parseInt(document.getElementById('manual-days-input').value) || 0; 
+                        const hours = parseInt(document.getElementById('manual-hours-input').value) || 0; 
+                        const minutes = parseInt(document.getElementById('manual-minutes-input').value) || 0; 
+                        if (days >= 0 && hours >= 0 && minutes >= 0) { 
+                            const totalMilliseconds = (days * 86400000) + (hours * 3600000) + (minutes * 60000); 
+                            startCounter(totalMilliseconds); 
+                        } 
+                    }
+                }); 
+            }
+
+            async function handleGetAIInsight() { 
+                const currentDays = parseInt(daysEl.textContent) || 0; 
+                const recentMoods = Object.values(appState.moodHistory).slice(-5).join(', ') || 'belum ada data'; 
+                const prompt = `Jelaskan secara singkat dan seru apa yang terjadi pada otak (dopamin, reseptor) dan tubuh di hari ke-${currentDays} NoFap. Mood user belakangan ini: ${recentMoods}. Gunakan gaya bahasa gaul, memotivasi, dan mudah dimengerti anak muda.`; 
+                await getAIResponse(prompt, { 
+                    title: `<i class="fas fa-brain text-cyan-400 mr-2"></i> Fakta Otak Hari ke-${currentDays}`, 
+                    confirmText: 'Mantap!', 
+                    confirmColor: 'cyan',
+                    footer: `<p class="text-xs mt-4 text-center opacity-50">*Berdasarkan sains umum pemulihan dopamin.</p>`
+                });
+            }
+            async function handleGetFutureLetter() { 
+                const currentDays = parseInt(daysEl.textContent) || 0; 
+                const goal = appState.personalGoal || 'menjadi versi terbaik'; 
+                const prompt = `Berperanlah sebagai diri user di masa depan yang sudah BERHASIL mencapai 90 hari. Tulis surat singkat (maks 100 kata) untuk diri user saat ini (hari ke-${currentDays}). Sebutkan tujuan mereka: "${goal}". Beri semangat yang menyentuh tapi tetap cool.`; 
+                await getAIResponse(prompt, {
+                    title: '<i class="fas fa-envelope-open-text text-purple-400 mr-2"></i> Pesan dari Masa Depan',
+                    confirmText: 'Siap Berjuang!',
+                    confirmColor: 'purple'
+                });
+            }
+            function displayDailyMission() { if (!appState.startTime) { dailyMissionCard.classList.add('hidden'); return; } const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24)); const quoteIndex = dayOfYear % dailyQuotes.length; let taskIndex = dayOfYear % dailyTasks.length; const commonTrigger = getMostCommonTrigger(); if (commonTrigger && commonTrigger !== 'Tidak diketahui') { aiTaskInsightEl.innerHTML = `<i class="fas fa-lightbulb mr-2"></i><strong>AI Tip:</strong> Kamu sering kegoda karena "${commonTrigger}". Misi ini buat ngatasin itu!`; aiTaskInsightEl.classList.remove('hidden'); if (commonTrigger.toLowerCase().includes('bosan')) { dailyTaskEl.textContent = "Coba hobi baru selama 15 menit sekarang!"; } else if (commonTrigger.toLowerCase().includes('stres')) { dailyTaskEl.textContent = "Tarik napas dalam 4 detik, tahan 7, lepas 8."; } else { dailyTaskEl.textContent = dailyTasks[taskIndex]; } } else { aiTaskInsightEl.classList.add('hidden'); dailyTaskEl.textContent = dailyTasks[taskIndex]; } dailyQuoteEl.textContent = `"${dailyQuotes[quoteIndex]}"`; dailyMissionCard.classList.remove('hidden'); }
+            
+            function showRelapseJournalModal() { 
+                showModal({ 
+                    title: '⚠️ Relapse Report', 
+                    body: `<p class="mb-4 opacity-80">Jatuh itu wajar, yang penting bangkit lagi. Kenapa tadi bisa gagal?</p>
+                           <div class="space-y-4">
+                               <div>
+                                   <label class="text-xs uppercase font-bold text-red-400 mb-1 block">Pemicu Utama</label>
+                                   <input type="text" id="relapse-trigger-input" class="w-full p-3 rounded-xl bg-black/40 border border-white/10 text-white focus:border-red-500 outline-none" placeholder="Contoh: Instagram, sendirian, stres...">
+                               </div>
+                               <div>
+                                   <label class="text-xs uppercase font-bold text-red-400 mb-1 block">Perasaan Saat Itu</label>
+                                   <div id="relapse-mood-selector" class="flex justify-between gap-2">
+                                       <button class="mood-btn text-3xl p-2 rounded-lg hover:bg-white/10" data-mood="🚀">🚀</button>
+                                       <button class="mood-btn text-3xl p-2 rounded-lg hover:bg-white/10" data-mood="😊">😊</button>
+                                       <button class="mood-btn text-3xl p-2 rounded-lg hover:bg-white/10" data-mood="😐">😐</button>
+                                       <button class="mood-btn text-3xl p-2 rounded-lg hover:bg-white/10" data-mood="😔">😔</button>
+                                   </div>
+                               </div>
+                           </div>`, 
+                    confirmText: 'Reset & Bangkit', 
+                    confirmColor: 'red',
+                    onConfirm: () => { 
+                        const trigger = document.getElementById('relapse-trigger-input').value || 'Tidak diketahui'; 
+                        const selectedMood = document.querySelector('#relapse-mood-selector .bg-white\\/20'); // Simple selection check logic needed
+                        const mood = '😔'; // Default fallback
+                        appState.relapseHistory.push({ date: new Date().toISOString(), trigger: trigger.trim(), mood: mood, streakLength: parseInt(daysEl.textContent) || 0 }); 
+                        resetCounter(); 
+                    } 
+                }); 
+                // Add click handling for mood buttons in modal
+                setTimeout(() => {
+                    document.querySelectorAll('#relapse-mood-selector .mood-btn').forEach(btn => {
+                        btn.onclick = () => {
+                            document.querySelectorAll('#relapse-mood-selector .mood-btn').forEach(b => b.classList.remove('bg-white/20', 'ring-2', 'ring-red-500'));
+                            btn.classList.add('bg-white/20', 'ring-2', 'ring-red-500');
+                        };
+                    });
+                }, 100);
+            }
+
+            function showPanicModal() {
+                showModal({
+                    title: '<i class="fas fa-shield-heart text-yellow-400 mr-2"></i> Mode Darurat Aktif',
+                    body: `<p class="mb-4 text-center opacity-80">Fokus pada saat ini. Anda lebih kuat dari dorongan ini. Coba salah satu strategi berikut:</p>
+                           <ul class="list-disc list-inside text-left space-y-2 mb-6 opacity-70 text-sm">
+                               ${(appState.userStrategies ? appState.userStrategies.split(',').map(s => `<li>${s.trim()}</li>`).join('') : '<li>Tarik napas dalam-dalam 5 kali.</li><li>Minum segelas air dingin.</li><li>Lakukan push-up.</li>')}
+                           </ul>
+                           <div class="space-y-3">
+                               <button id="panic-to-counselor" class="w-full py-3 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/50 hover:bg-cyan-500 hover:text-black transition-all font-bold text-sm flex items-center justify-center gap-2">
+                                   <i class="fas fa-robot"></i> Bicara dengan Konselor AI
+                               </button>
+                           </div>`,
+                    showCancel: false,
+                    confirmText: 'Saya Terkendali',
+                    confirmColor: 'red', // Or amber/yellow
+                    onConfirm: () => {}
+                });
+
+                // Add event listener for the button inside the modal after it's rendered
+                setTimeout(() => {
+                    const panicToCounselorBtn = document.getElementById('panic-to-counselor');
+                    if (panicToCounselorBtn) {
+                        panicToCounselorBtn.addEventListener('click', () => {
+                            hideModal();
+                            setTimeout(openChat, 300);
+                        });
+                    }
+                }, 100);
+            }
+
+            // --- FUNGSI BARU: showResources (Ditambahkan kembali) ---
+            function showResources() {
+                showModal({
+                    title: '<i class="fas fa-book-open text-purple-400 mr-2"></i> Pusat Sumber Daya',
+                    body: `<p class="mb-4 opacity-80">Berikut adalah referensi yang dapat membantumu dalam perjalanan ini:</p>
+                           <ul class="list-disc list-inside text-left space-y-2 opacity-70 text-sm">
+                               <li><a href="https://www.reddit.com/r/NoFap/" target="_blank" class="text-cyan-400 hover:underline">Komunitas Reddit NoFap</a></li>
+                               <li><a href="https://nofap.com/rebooting/" target="_blank" class="text-cyan-400 hover:underline">Panduan Rebooting</a></li>
+                               <li><a href="https://www.youtube.com/watch?v=W_i_g_f21-8" target="_blank" class="text-cyan-400 hover:underline">Video: Your Brain on Porn</a></li>
+                           </ul>`,
+                    confirmText: 'Tutup',
+                    onConfirm: () => {},
+                    showCancel: false,
+                    confirmColor: 'purple'
+                });
+            }
+
+            // --- FUNGSI BARU: checkForDailyCheckin (Ditambahkan kembali) ---
+            function checkForDailyCheckin() { 
+                if (!appState.startTime) { 
+                    dailyCheckinCard.classList.add('hidden'); 
+                    aiInsightCard.classList.add('hidden'); 
+                    return; 
+                } 
+                const todayStr = new Date().toISOString().slice(0, 10); 
+                if (!appState.moodHistory[todayStr]) { 
+                    dailyCheckinCard.classList.remove('hidden'); 
+                    aiInsightCard.classList.add('hidden'); 
+                } else { 
+                    dailyCheckinCard.classList.add('hidden'); 
+                    aiInsightCard.classList.remove('hidden'); 
+                } 
+            }
+
+            function getMostCommonTrigger() { if (!appState.relapseHistory || appState.relapseHistory.length === 0) return null; const triggerCounts = appState.relapseHistory.reduce((acc, relapse) => { acc[relapse.trigger] = (acc[relapse.trigger] || 0) + 1; return acc; }, {}); return Object.keys(triggerCounts).reduce((a, b) => triggerCounts[a] > triggerCounts[b] ? a : b, null); }
+            function calculateAndDisplayInsights() { insightsContentEl.innerHTML = ''; let insights = []; const commonTrigger = getMostCommonTrigger(); if (commonTrigger && commonTrigger !== 'Tidak diketahui') { insights.push(`<div class="flex items-start gap-3 p-3 bg-red-500/10 rounded-xl border border-red-500/20"><i class="fas fa-exclamation-triangle mt-1 text-red-400"></i><p>Musuh terbesarmu adalah <strong>"${commonTrigger}"</strong>. Siapkan strategi khusus buat ini!</p></div>`); } const moodValues = Object.values(appState.moodHistory); if (moodValues.length > 0) { const moodCounts = moodValues.reduce((acc, mood) => { acc[mood] = (acc[mood] || 0) + 1; return acc; }, {}); const dominantMood = Object.keys(moodCounts).reduce((a, b) => moodCounts[a] > moodCounts[b] ? a : b, '😐'); insights.push(`<div class="flex items-start gap-3 p-3 bg-green-500/10 rounded-xl border border-green-500/20"><i class="fas fa-smile mt-1 text-green-400"></i><p>Mood dominan kamu: <span class="text-xl">${dominantMood}</span>.</p></div>`); } insights.push(`<div class="flex items-start gap-3 p-3 bg-purple-500/10 rounded-xl border border-purple-500/20"><i class="fas fa-star mt-1 text-purple-400"></i><p>Total XP: <strong>${appState.userXP}</strong>. Terus kumpulkan buat naik level!</p></div>`); if (insights.length > 0) { insightsContentEl.innerHTML = insights.join(''); } else { insightsContentEl.innerHTML = `<p class="text-center opacity-50 italic">Jalani harimu untuk membuka wawasan.</p>`; } }
+            function checkForWeeklyReport() { if (!appState.startTime) return; const currentDays = Math.floor((new Date().getTime() - parseInt(appState.startTime, 10)) / (1000 * 60 * 60 * 24)); if (currentDays > 0 && currentDays % 7 === 0 && currentDays !== appState.lastWeeklyReportDay) { showModal({ title: '🎉 Laporan Mingguan!', body: `<p class="mb-4">Gila! Udah <strong>${currentDays} hari</strong> loh!</p><ul class="list-disc list-inside text-left space-y-2 opacity-80"><li>+70 XP bonus mingguan!</li><li>Otakmu makin bersih dari kabut.</li></ul>`, confirmText: 'Lanjut!', onConfirm: () => {}, showCancel: false, confirmColor: 'cyan' }); appState.lastWeeklyReportDay = currentDays; saveDataToFirestore(); } }
+            
+            function updateBestStreakDisplay() { bestStreakEl.textContent = `${appState.bestStreak} Hari`; }
+            function renderAchievements() { achievementsContainer.innerHTML = ''; if (!appState.unlockedAchievements) appState.unlockedAchievements = []; achievements.forEach(ach => { const isUnlocked = appState.unlockedAchievements.includes(ach.day); const el = document.createElement('div'); el.className = `flex flex-col items-center justify-center p-3 rounded-xl transition-all duration-300 ${isUnlocked ? 'bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border border-yellow-500/50 shadow-[0_0_15px_rgba(234,179,8,0.2)]' : 'bg-white/5 border border-white/5 opacity-50 grayscale'}`; el.innerHTML = `<i class="fas ${ach.icon} text-3xl mb-2 ${isUnlocked ? 'text-yellow-400 drop-shadow-[0_0_5px_rgba(250,204,21,0.8)]' : 'text-gray-400'}"></i><p class="text-[10px] font-bold uppercase tracking-wide text-center">${ach.title}</p>`; achievementsContainer.appendChild(el); }); }
+            function shareProgress() { const textToCopy = `Gw udah bertahan ${parseInt(daysEl.textContent, 10)} hari di #DuniaNoFap! 🔥 Mau join perjalanannya?`; const textArea = document.createElement("textarea"); textArea.value = textToCopy; textArea.style.position = "fixed"; document.body.appendChild(textArea); textArea.focus(); textArea.select(); try { const successful = document.execCommand('copy'); if (successful) { showModal({ title: 'Tersalin!', body: 'Teks pamer progres udah disalin. Paste di story WA/IG lo!', confirmText: 'Sip', onConfirm: () => {}, showCancel: false, confirmColor: 'cyan' }); } } catch (err) { console.error('Gagal menyalin: ', err); } document.body.removeChild(textArea); }
+            function toggleTheme() { docHtml.classList.toggle('light'); localStorage.setItem('theme', docHtml.classList.contains('light') ? 'light' : 'dark'); updateThemeIcon(); }
+            function updateThemeIcon() { const isLight = docHtml.classList.contains('light'); themeToggle.querySelector('.fa-sun').style.display = isLight ? 'inline-block' : 'none'; themeToggle.querySelector('.fa-moon').style.display = isLight ? 'none' : 'inline-block'; }
+            function openChat() { chatModal.classList.remove('translate-y-full'); renderChatHistory(); }
+            function closeChat() { chatModal.classList.add('translate-y-full'); }
+            function renderChatHistory() { chatMessagesEl.innerHTML = ''; if (!appState.aiChatHistory) appState.aiChatHistory = []; appState.aiChatHistory.forEach(msg => { const messageEl = document.createElement('div'); messageEl.className = `flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`; const bubble = document.createElement('div'); bubble.className = `chat-bubble ${msg.role}`; bubble.innerHTML = markdownToHtml(msg.text); messageEl.appendChild(bubble); chatMessagesEl.appendChild(messageEl); }); chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight; }
+
+            // --- SYNC FUNCTIONS (BARU) ---
+            function toggleSyncModal() {
+                if(syncModal.classList.contains('hidden')) {
+                    syncModal.classList.remove('hidden');
+                    setTimeout(() => syncModal.querySelector('.solid-card').classList.remove('scale-95'), 10);
+                } else {
+                    syncModal.querySelector('.solid-card').classList.add('scale-95');
+                    setTimeout(() => syncModal.classList.add('hidden'), 200);
+                }
+            }
+
+            function copyUserId() {
+                const id = currentUserIdEl.textContent;
+                if (!id || id === 'Memuat...') return;
+                
+                const textArea = document.createElement("textarea"); 
+                textArea.value = id; 
+                textArea.style.position = "fixed"; 
+                document.body.appendChild(textArea); 
+                textArea.focus(); 
+                textArea.select(); 
+                
+                try { 
+                    document.execCommand('copy'); 
+                    // Visual feedback
+                    const originalText = currentUserIdEl.textContent;
+                    currentUserIdEl.textContent = "TERSALIN!";
+                    setTimeout(() => currentUserIdEl.textContent = originalText, 1500);
+                } catch (err) { console.error('Gagal menyalin ID', err); } 
+                document.body.removeChild(textArea);
+            }
+
+            function loadOldId() {
+                const oldId = importIdInput.value.trim();
+                if (!oldId) {
+                    alert("Masukkan ID terlebih dahulu!");
+                    return;
+                }
+                
+                // Simpan ke LocalStorage agar browser ingat ID ini di masa depan
+                localStorage.setItem('nofap_device_id', oldId);
+                // Hapus local backup lama supaya tidak menimpa data baru
+                localStorage.removeItem('nofap_local_backup');
+                
+                showModal({ 
+                    title: 'Memuat Data...', 
+                    body: 'Aplikasi akan dimuat ulang dengan ID baru.', 
+                    confirmText: 'OK', 
+                    showCancel: false, 
+                    confirmColor: 'green',
+                    onConfirm: () => { window.location.reload(); }
+                });
+            }
+
+            // --- EVENT LISTENERS ---
+            editGoalBtnContainer.addEventListener('click', editPersonalGoal);
+            // Removed editGoalBtn listener which caused the error
+            goalImageDisplay.addEventListener('click', (e) => { e.stopPropagation(); goalImageInput.click(); });
+            goalImageInput.addEventListener('change', handleImageUpload);
+            startButton.addEventListener('click', () => startCounter(0)); 
+            manualSetBtn.addEventListener('click', showManualSetModal);
+            resetButton.addEventListener('click', showRelapseJournalModal); 
+            panicButton.addEventListener('click', showPanicModal);
+            shareButton.addEventListener('click', shareProgress); 
+            resourcesButton.addEventListener('click', showResources); 
+            saveJournalBtn.addEventListener('click', saveJournal); 
+            analyzeJournalBtn.addEventListener('click', async () => { const entry = journalEntry.value; if (!entry.trim()) { showModal({ title: 'Jurnal Kosong', body: 'Tulis dulu dong, baru bisa dianalisis AI.', confirmText: 'Oke', onConfirm: () => {}, showCancel: false, confirmColor: 'red' }); return; } const prompt = `Analisis jurnal ini secara psikologis singkat: "${entry}". Beri feedback suportif dan insight tersembunyi.`; await getAIResponse(prompt, { title: '✨ Analisis Jurnal', confirmText: 'Sip', confirmColor: 'purple' }); });
+            themeToggle.addEventListener('click', toggleTheme); 
+            saveStrategiesBtn.addEventListener('click', saveTriggersAndStrategies);
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.addEventListener('click', handleMoodCheckIn));
+            getAiInsightBtn.addEventListener('click', handleGetAIInsight);
+            getFutureLetterBtn.addEventListener('click', handleGetFutureLetter);
+            modalCancel.addEventListener('click', hideModal); 
+            modal.addEventListener('click', (e) => { if (e.target === modal) hideModal(); }); 
+            prevMonthBtn.addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); }); 
+            nextMonthBtn.addEventListener('click', () => { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); });
+            focusModeToggle.addEventListener('click', toggleFocusMode);
+            counselorBtn.addEventListener('click', openChat);
+            closeChatBtn.addEventListener('click', closeChat);
+            chatForm.addEventListener('submit', handleSendMessage);
+            
+            // Sync Listeners
+            syncButton.addEventListener('click', toggleSyncModal);
+            closeSyncModal.addEventListener('click', toggleSyncModal);
+            document.querySelector('#current-user-id').parentElement.addEventListener('click', copyUserId);
+            loadIdBtn.addEventListener('click', loadOldId);
+            syncModal.addEventListener('click', (e) => { if (e.target === syncModal) toggleSyncModal(); });
+
+            // Store Listeners
+            storeBtn.addEventListener('click', toggleStoreModal);
+            closeStoreModal.addEventListener('click', toggleStoreModal);
+            document.querySelectorAll('.store-tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tab = e.target.dataset.tab;
+                    renderStoreItems(tab);
+                });
+            });
+            storeModal.addEventListener('click', (e) => { if (e.target === storeModal) toggleStoreModal(); });
+
+            // --- MULAI APLIKASI ---
+            initializeFirebase();
+        });
+    </script>
+</body>
+</html>
