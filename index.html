@@ -1,0 +1,127 @@
+<!-- ... existing code ... -->
+            function renderCalendar() { 
+                calendarGrid.innerHTML = ''; 
+                const month = currentDate.getMonth(), year = currentDate.getFullYear(); 
+                monthYearEl.textContent = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(currentDate); 
+                const firstDayOfMonth = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate(); 
+                ['M', 'S', 'S', 'R', 'K', 'J', 'S'].forEach(day => { 
+                    const dayEl = document.createElement('div'); 
+                    dayEl.className = 'font-bold text-center text-xs opacity-60'; 
+                    dayEl.textContent = day; 
+                    calendarGrid.appendChild(dayEl); 
+                }); 
+                for (let i = 0; i < (firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1); i++) { 
+                    calendarGrid.appendChild(document.createElement('div')); 
+                } 
+                for (let i = 1; i <= daysInMonth; i++) { 
+                    const dayEl = document.createElement('div'); 
+                    dayEl.textContent = i; 
+                    dayEl.className = 'calendar-day h-8 w-8 mx-auto flex items-center justify-center text-xs'; 
+                    const today = new Date(), currentDayDate = new Date(year, month, i); 
+                    const dateStr = `${year}-${formatTime(month + 1)}-${formatTime(i)}`; 
+                    const startTimestamp = appState.startTime ? new Date(parseInt(appState.startTime)).setHours(0,0,0,0) : null;
+                    const todayTimestamp = new Date().setHours(23,59,59,999);
+                    const currentTimestamp = currentDayDate.getTime(); 
+                    if (startTimestamp && currentTimestamp >= startTimestamp && currentTimestamp <= todayTimestamp) { 
+                        dayEl.classList.add('streak'); 
+                    } 
+                    if (i === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) { 
+                        dayEl.classList.add('today'); 
+                    } 
+                    if (appState.moodHistory[dateStr]) { 
+                        const moodEl = document.createElement('span'); 
+                        moodEl.className = 'mood-emoji'; 
+                        moodEl.textContent = appState.moodHistory[dateStr]; 
+                        dayEl.appendChild(moodEl); 
+                    } 
+                    calendarGrid.appendChild(dayEl); 
+                } 
+            }
+
+            async function getAIResponse(prompt, finalModalConfig, isSilent = false) {
+                if (!isSilent) {
+                    showModal({
+                        title: 'Zenith Sedang Berpikir...',
+                        body: '<div class="text-center py-4"><i class="fas fa-circle-notch fa-spin text-4xl text-cyan-400"></i><p class="mt-4 opacity-70">Menghubungkan ke neural network...</p></div>',
+                        showCancel: false,
+                        confirmText: ''
+                    });
+                }
+                const MAX_RETRIES = 3;
+                
+                // API Key Gemini yang sudah dimasukkan
+                const apiKey = "AIzaSyAWhwtTrR-YliEqpxsijRlu0OwBmAixLls"; 
+                
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+                
+                // Format payload standar untuk Gemini 1.5
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: "Kamu adalah Zenith, AI pendamping untuk aplikasi pemulihan PMO (NoFap). Berikan jawaban yang singkat, empatik, sedikit gaul, memotivasi, dan tegas. Jangan lebih dari 2 paragraf." }]
+                    },
+                    contents: [{
+                        role: "user",
+                        parts: [{ text: prompt }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 400
+                    }
+                };
+
+                for (let i = 0; i < MAX_RETRIES; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        
+                        const data = await response.json();
+
+                        if (!response.ok) {
+                            console.error("Detail Error API:", data);
+                            throw new Error(`Error ${response.status}: ${data.error?.message || 'Ditolak oleh Google'}`);
+                        }
+
+                        if (data.candidates && data.candidates.length > 0) {
+                            let reply = data.candidates[0].content.parts[0].text;
+                            reply = reply.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                            
+                            if (!isSilent) {
+                                showModal({
+                                    ...finalModalConfig,
+                                    body: `<div class="prose prose-invert max-w-none text-sm md:text-base">${reply}</div>`
+                                });
+                            }
+                            return reply;
+                        } else {
+                            throw new Error('AI tidak mengirimkan balasan teks');
+                        }
+                    } catch (error) {
+                        console.error("Gagal getAIResponse:", error);
+                        if (i === MAX_RETRIES - 1) {
+                            if (!isSilent) {
+                                showModal({
+                                    title: 'Gagal Terhubung',
+                                    body: `<div class="text-center">
+                                            <p class="mb-2">Maaf, koneksi ke otak Zenith terputus.</p>
+                                            <div class="bg-red-500/20 text-red-300 p-2 rounded text-xs text-left overflow-x-auto">
+                                                Alasan: ${error.message}
+                                            </div>
+                                           </div>`,
+                                    showCancel: false,
+                                    confirmText: 'Oke'
+                                });
+                            }
+                            return null;
+                        }
+                        await new Promise(r => setTimeout(r, 1000 * (i + 1)));
+                    }
+                }
+            }
+
+            function showManualSetModal() { 
+                showModal({ 
+                    title: 'Atur Waktu Manual', 
+<!-- ... existing code ... -->
